@@ -15,6 +15,8 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
+LabMate uses supervised LoRA training on worked heat balances. The experiment compares the original Qwen checkpoint and its adapter on identical questions and counts both parseable final answers and answers within one percent of the reference. GPU measurements are pending.
+
 <!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
 
 ## Result
