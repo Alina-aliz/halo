@@ -98,6 +98,11 @@ def is_valid_example(row: dict[str, Any], filter_field: str = "input_ids") -> bo
     return mask is None or any(mask)
 
 
+def valid_text_masks(masks: list[list[int]]) -> list[bool]:
+    """Raw text rows have one mask entry per ID, with [0] marking a rejected document."""
+    return [any(mask) for mask in masks]
+
+
 def dataset_total_size(dataset: Dataset | DatasetDict) -> int:
     if isinstance(dataset, Dataset):
         return len(dataset)
