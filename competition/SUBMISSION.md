@@ -1,47 +1,17 @@
-# Submission
+# Can a small model learn to finish a heat balance?
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+A cooling block receives negative heat. To answer correctly, Qwen had to give the signed number in kJ on a final line. We trained a small LoRA adapter on 128 worked examples using Halo, then asked the original and adapted models the same 72 questions.
 
-## Track
+With 320 output tokens both scored 0/72. One original answer actually reached the correct number before cutting off. At 1,024 tokens the original passed 52/72 and the adapter passed 60/72. Training fixed 11 answers and lost 3. The clearest change was finishing in the requested format: 53 usable final lines became 61. Each model missed only one numerical answer among its usable lines. This single problem family cannot establish a general improvement in arithmetic.
 
-- Track: ft-hf
-- Model: Qwen/Qwen3-4B-Instruct-2507
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+## Platforms used
 
-## What changed and why
+Hugging Face Jobs ran two epochs of Qwen3-4B LoRA and the paired evaluation on one RTX PRO 6000. The Mac was used to prototype the grader. Team lead: @Alina-aliz.
 
-LabMate uses supervised LoRA training on worked heat balances. The experiment compares the original Qwen checkpoint and its adapter on identical questions and counts both parseable final answers and answers within one percent of the reference. GPU measurements are pending.
+## Reproduce
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
-
-## Result
-
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
-
-## How to reproduce
-
-```bash
-# the one command from run.command in submission.yaml
-```
-
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
-
-## What it builds on
-
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
-
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
+In the Halo image run `python competition/labmate/score.py` for the original and append `Alinaliz/labmate-qwen3-4b-lora` for the adapter. Both use greedy decoding, batches of eight and question seeds 101, 202 and 303. The original weights are [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507). Public branch: work. Track: ft-hf.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: @Alina-aliz, 2026-12-07
+Rules read and accepted by: @Alina-aliz, 2026-12-07
